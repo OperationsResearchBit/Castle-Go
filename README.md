@@ -41,6 +41,7 @@ Contributions are welcome. See the [ORB contribution guide](https://github.com/O
 - connect the battle server to the website (`web/js/battle.js` is not loaded by `index.html` yet)
 - add rules description to the game
 - replace the demo Premium toggle with real payments (the current flag is client-only)
+- add mods 
 
 more to do:
 modes- battle royale (MMO), 4 player, 4X strategy castle builder
