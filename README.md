@@ -15,8 +15,6 @@ AGPL-3.0 license
 | `docs/` | [DEPLOYMENT.md](docs/DEPLOYMENT.md) and [CHANGELOG.md](docs/CHANGELOG.md). |
 | `tools/` | One-off PowerShell scripts used to set the repo up. Not needed to run the game. |
 
-Agent and contributor rules are in [CLAUDE.md](CLAUDE.md).
-
 ## Run locally
 
 Website: serve `web/` with any static server, for example `python -m http.server 8080 --directory web`, then open http://localhost:8080.
