@@ -1,6 +1,6 @@
 # Castle-Go
 Castle Go game:  
-https://operationsresearchbit.github.io/Castle-Go/web/index.html
+https://operationsresearchbit.github.io/Castle-Go/
 
 agpl3 license
 
