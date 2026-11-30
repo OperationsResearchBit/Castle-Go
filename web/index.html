@@ -45,6 +45,14 @@
         Advertisement — <button onclick="togglePremium()" class="text-purple-400 underline">Go Premium to remove ads</button>
     </div>
 
+    <!-- Live games list (filled by fetchActiveGames in database.js) -->
+    <div id="live_games_card" class="max-w-md w-full bg-gray-900 p-5 rounded-2xl border-2 border-gray-800 shadow-2xl mb-6">
+        <div class="text-sm font-black text-cyan-400 uppercase tracking-wider mb-3">👁 Live Games</div>
+        <div id="active_games_list" class="space-y-2 max-h-72 overflow-y-auto">
+            <div class="text-gray-500 text-xs py-3 text-center">No live games right now.</div>
+        </div>
+    </div>
+
     <!-- Setup Login Window Container -->
     <div id="setup_screen" class="max-w-md w-full bg-gray-900 p-8 rounded-2xl border-2 border-gray-800 shadow-2xl transition duration-300 hover:border-amber-500/30">
         <h2 class="text-2xl font-extrabold text-amber-400 mb-6 flex items-center gap-2">⚔️ Claim Your Realm</h2>
