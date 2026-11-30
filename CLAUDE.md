@@ -1,8 +1,11 @@
 # Castle Go - notes for AI agents
 
 ## Layout
-- web/ is the website (GitHub Pages). Entry is web/index.html. JS is in web/js/ (database.js talks to Supabase). Game logic runs in the browser as Python (Pyodide) from web/py/game-engine.py, which registers window.pyInitAIGame.
-- server/ is the Python battle server (FastAPI/uvicorn): engine.py, castle_engine.py, bots.py, rooms.py, config.py. Dependencies are in requirements.txt.
+- web/ is the website (GitHub Pages). Entry is web/index.html. JS is in web/js/ (database.js talks to Supabase). Game logic runs in the browser as Python (PyScript) from web/py/game-engine.py, which registers window.pyInitAIGame.
+- server/ is the Python battle server (FastAPI/uvicorn): main.py (WebSocket /ws and /health), matchmaker.py, rooms.py, players.py, engine.py, castle_engine.py, bots.py, config.py. Dependencies are in server/requirements.txt. It is not connected to the site yet: web/js/battle.js is not loaded by index.html and its SERVER_URL points at localhost.
+- docs/ has DEPLOYMENT.md and CHANGELOG.md. Update CHANGELOG.md under [Unreleased] for user-visible changes.
+- tools/ holds one-off PowerShell setup scripts. Do not run or extend them; fix-practice.ps1 is obsolete.
+- .github/workflows/pages.yml deploys web/ to GitHub Pages on every push to main.
 - mobile/ is the Capacitor 8 Android project. appId com.operationsresearchbit.castlego, webDir is ../web. Only use mobile/, not any root-level Capacitor files.
 
 ## Rules
@@ -16,5 +19,5 @@
 - Digital goods sold inside the Android app must use Google Play Billing, not Stripe. Flag any payment change in the PR description instead of making it.
 
 ## Before opening a PR
-- Run the server tests or at least import the server modules if you changed server/.
+- If you changed server/, start it (uvicorn server.main:app --port 8000 from the repo root) and run python server/tests/test_flow.py in a second terminal. It is a manual script, not a pytest suite.
 - Describe what you changed and how you checked it. List anything you could not test.

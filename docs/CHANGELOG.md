@@ -2,6 +2,21 @@
 
 ## [Unreleased]
 
+### Added
+- Battle server (`server/`): FastAPI WebSocket matchmaking for 1v1 and 2v2. A player who waits about 3 seconds gets bots filling the empty seats. Tunables are in `server/config.py`. Not yet connected to the website.
+- Capacitor 8 Android project in `mobile/` (`com.operationsresearchbit.castlego`, web assets from `../web`).
+- Release signing and versioning in `mobile/android/app/build.gradle`: `versionCode` and `versionName` come from `-Pvc` and `-Pvn`, and signing uses `KEYSTORE_PATH`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` and `KEY_PASSWORD` environment variables when set.
+- GitHub Pages workflow (`.github/workflows/pages.yml`) that deploys `web/` on every push to `main`.
+- `CLAUDE.md` with layout and rules for AI agents.
+
+### Changed
+- Repo reorganized into `web/`, `server/`, `mobile/`, `docs/` and `tools/`.
+- Live Games list hides matches not updated in the last 30 minutes. This needs the `updated_at` column and trigger described in `docs/DEPLOYMENT.md`.
+- Docs rewritten to match the current layout.
+
+### Removed
+- `.venv` removed from git history.
+
 ## [0.3.0] – Added New Game Mode
 
 I had this on the to do list and it’s now implemented. This release expands the feature set significantly, adding AI difficulty, UI upgrades, premium scaffolding, maps, avatars, QoL improvements, replays, and Conquest Mode progression.
