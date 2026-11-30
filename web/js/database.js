@@ -290,10 +290,15 @@ async function fetchActiveGames() {
     const container = document.getElementById("active_games_list");
     if (!container) return;
 
+    // Hide games nobody has touched recently (updated_at is bumped by a DB trigger on every move).
+    const STALE_MINUTES = 30;
+    const cutoff = new Date(Date.now() - STALE_MINUTES * 60 * 1000).toISOString();
+
     const { data, error } = await supabaseClient
         .from('castle_go_matches')
         .select('*')
-        .order('id', { ascending: false })
+        .gt('updated_at', cutoff)
+        .order('updated_at', { ascending: false })
         .limit(30);
 
     if (error) {
