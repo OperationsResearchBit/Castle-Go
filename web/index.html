@@ -160,50 +160,6 @@
         </div>
     </div>
 
-    <!-- Live Games / Viewer Mode -->
-    <div id="live_games_card" class="max-w-md w-full bg-gray-900 p-6 rounded-2xl border-2 border-gray-800 shadow-2xl mt-6">
-        <div class="flex items-center justify-between mb-4">
-            <h2 class="text-lg font-extrabold text-cyan-400 flex items-center gap-2">👀 Live Games</h2>
-            <button onclick="fetchActiveGames()" class="text-[10px] text-gray-400 hover:text-cyan-400 font-bold uppercase tracking-wider transition">↻ Refresh</button>
-        </div>
-        <div id="active_games_list" class="space-y-2 max-h-80 overflow-y-auto pr-1">
-            <div class="text-gray-500 text-xs py-3 text-center">Loading live games...</div>
-        </div>
-        <p class="text-[10px] text-gray-500 mt-3 text-center">Click a match to watch it live in read-only viewer mode.</p>
-    </div>
-
-    <!-- Premium: Replays -->
-    <div id="replays_card" class="premium-only hidden max-w-md w-full bg-gray-900 p-6 rounded-2xl border-2 border-gray-800 shadow-2xl mt-6">
-        <h2 class="text-lg font-extrabold text-purple-400 mb-3 flex items-center gap-2">🎬 Replays</h2>
-        <p class="text-xs text-gray-500 mb-4">Review completed matches move by move.</p>
-        <button onclick="openReplayList()" class="w-full bg-purple-700 hover:bg-purple-600 text-white font-black py-3 rounded-xl transition">Browse Replays</button>
-    </div>
-
-    <!-- Premium: Conquest Mode -->
-    <div id="conquest_card" class="premium-only hidden max-w-md w-full bg-gray-900 p-6 rounded-2xl border-2 border-gray-800 shadow-2xl mt-6">
-        <h2 class="text-lg font-extrabold text-purple-400 mb-3 flex items-center gap-2">⚔️ Conquest Mode</h2>
-        <p class="text-xs text-gray-500 mb-4">Fight through handcrafted siege scenarios against the AI.</p>
-        <button onclick="openCampaignScreen()" class="w-full bg-purple-700 hover:bg-purple-600 text-white font-black py-3 rounded-xl transition">Enter Campaign</button>
-    </div>
-
-    <!-- Conquest Mode: level select -->
-    <div id="campaign_screen" class="hidden max-w-md w-full bg-gray-900 p-8 rounded-2xl border-2 border-purple-700/40 shadow-2xl">
-        <div class="flex items-center justify-between mb-6">
-            <h2 class="text-2xl font-extrabold text-purple-300 flex items-center gap-2">⚔️ Conquest Mode</h2>
-            <button onclick="closeCampaignScreen()" class="text-xs font-bold text-gray-400 hover:text-amber-400 transition">← Back</button>
-        </div>
-        <div id="campaign_level_list" class="space-y-3"></div>
-    </div>
-
-    <!-- Replays: list of saved matches -->
-    <div id="replay_list_screen" class="hidden max-w-md w-full bg-gray-900 p-8 rounded-2xl border-2 border-purple-700/40 shadow-2xl">
-        <div class="flex items-center justify-between mb-6">
-            <h2 class="text-2xl font-extrabold text-purple-300 flex items-center gap-2">🎬 Replays</h2>
-            <button onclick="closeReplayListScreen()" class="text-xs font-bold text-gray-400 hover:text-amber-400 transition">← Back</button>
-        </div>
-        <div id="replay_list" class="space-y-2 max-h-96 overflow-y-auto pr-1"></div>
-    </div>
-
     <!-- Main Active Workspace -->
     <main id="game_screen" class="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-3 gap-8 hidden">
 
