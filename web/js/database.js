@@ -79,6 +79,7 @@ async function joinGame() {
             .insert([{ lobby_code: lobby, state: JSON.parse(initialStateJson) }])
             .select();
         if (error) return alert("Supabase pipeline rejection: " + error.message);
+        if (!data || data.length === 0) return alert("Could not create the lobby. Please try again.");
         row = data[0];
         myColor = 'B';
     } else {
@@ -92,12 +93,19 @@ async function joinGame() {
             state.players.W.name = name;
             state.players.W.color = colorHex;
             state.players.W.avatar = avatar;
+            // Only write if the row hasn't changed since we read it (updated_at is
+            // bumped on every write), so two people joining at once can't both
+            // take the White seat and overwrite each other.
             const { data, error } = await supabaseClient
                 .from('castle_go_matches')
                 .update({ state: state })
                 .eq('id', row.id)
+                .eq('updated_at', row.updated_at)
                 .select();
             if (error) return alert("Supabase pipeline rejection: " + error.message);
+            if (!data || data.length === 0) {
+                return alert("Someone else just joined or moved in that lobby. Please press Join again.");
+            }
             row = data[0];
             myColor = 'W';
         } else {
@@ -139,7 +147,8 @@ function listenToMatch() {
 
 async function pushState(stateJson) {
     if (!lobbyRowId) return;
-    await supabaseClient.from('castle_go_matches').update({ state: JSON.parse(stateJson) }).eq('id', lobbyRowId);
+    const { error } = await supabaseClient.from('castle_go_matches').update({ state: JSON.parse(stateJson) }).eq('id', lobbyRowId);
+    if (error) console.error("Could not sync move:", error.message);
 }
 
 // Saves the match result to the leaderboard, ships the recorded replay to
@@ -206,15 +215,29 @@ async function fetchLeaderboard() {
         return;
     }
 
+    // Player names are user input: build the rows with textContent, never innerHTML.
     list.innerHTML = "";
     ranked.forEach(([name, s], i) => {
         const medal = i === 0 ? "🥇" : i === 1 ? "🥈" : i === 2 ? "🥉" : "·";
-        list.innerHTML += `
-            <div class="grid grid-cols-3 py-2 text-xs items-center border-b border-gray-800/40">
-                <span class="text-gray-300 truncate">${medal} ${name}</span>
-                <span class="text-emerald-400 font-black text-right">${s.wins}</span>
-                <span class="text-gray-500 text-right">${s.played}</span>
-            </div>`;
+        const rowEl = document.createElement("div");
+        rowEl.className = "grid grid-cols-3 py-2 text-xs items-center border-b border-gray-800/40";
+
+        const nameEl = document.createElement("span");
+        nameEl.className = "text-gray-300 truncate";
+        nameEl.textContent = `${medal} ${name}`;
+
+        const winsEl = document.createElement("span");
+        winsEl.className = "text-emerald-400 font-black text-right";
+        winsEl.textContent = s.wins;
+
+        const playedEl = document.createElement("span");
+        playedEl.className = "text-gray-500 text-right";
+        playedEl.textContent = s.played;
+
+        rowEl.appendChild(nameEl);
+        rowEl.appendChild(winsEl);
+        rowEl.appendChild(playedEl);
+        list.appendChild(rowEl);
     });
 }
 
@@ -267,6 +290,16 @@ async function watchGame(row) {
         return alert("Game engine still loading. Please wait a moment and try again.");
     }
 
+    // The row passed in is whatever the live-games list last rendered, which can
+    // be several moves old. Fetch the current state so the viewer starts in sync.
+    const { data: fresh, error: freshErr } = await supabaseClient
+        .from('castle_go_matches')
+        .select('*')
+        .eq('id', row.id)
+        .maybeSingle();
+    if (freshErr) console.error("Could not refresh match before watching:", freshErr.message);
+    if (fresh) row = fresh;
+
     resetSessionFlags();
     isSpectating = true;
     myColor = null;
@@ -286,9 +319,14 @@ async function watchGame(row) {
     listenToLeaderboard();
 }
 
+// Every move in any match triggers a refetch, so responses can arrive out of
+// order. Only the newest request is allowed to render.
+let activeGamesRequestId = 0;
+
 async function fetchActiveGames() {
     const container = document.getElementById("active_games_list");
     if (!container) return;
+    const requestId = ++activeGamesRequestId;
 
     // Hide games nobody has touched recently (updated_at is bumped by a DB trigger on every move).
     const STALE_MINUTES = 30;
@@ -300,6 +338,8 @@ async function fetchActiveGames() {
         .gt('updated_at', cutoff)
         .order('updated_at', { ascending: false })
         .limit(30);
+
+    if (requestId !== activeGamesRequestId) return;
 
     if (error) {
         container.innerHTML = '<div class="text-gray-500 text-xs py-3 text-center">Could not load live games.</div>';

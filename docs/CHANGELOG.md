@@ -14,6 +14,13 @@
 - Live Games list hides matches not updated in the last 30 minutes. This needs the `updated_at` column and trigger described in `docs/DEPLOYMENT.md`.
 - Docs rewritten to match the current layout.
 
+### Fixed
+- Leaderboard no longer renders player names as HTML. Before, a crafted ruler name could inject markup or script.
+- Two players joining the same lobby at the same moment can no longer both take the White seat. The second one is asked to press Join again.
+- Watching a live game now loads the current board instead of the possibly outdated preview.
+- Live Games list no longer shows an older list when responses arrive out of order.
+- Failed move syncs and failed lobby creation now report an error instead of failing silently or crashing.
+
 ### Removed
 - `.venv` removed from git history.
 
