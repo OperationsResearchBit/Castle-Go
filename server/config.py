@@ -34,3 +34,6 @@ BOT_NAMES = [
 ]
 
 MAX_NAME_LENGTH = 16
+
+
+

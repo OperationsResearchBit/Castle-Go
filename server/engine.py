@@ -82,4 +82,5 @@ class RaceTo21Engine:
 
 def make_engine():
     """Swap in CastleGoEngine() here once you've written it."""
-    return RaceTo21Engine()
+    from .castle_engine import CastleGoEngine
+    return CastleGoEngine()

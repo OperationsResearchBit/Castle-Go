@@ -4,7 +4,7 @@ import asyncio
 import random
 import uuid
 
-from .bots import RandomBot
+from .bots import GreedyBot
 from .config import BOT_NAMES, BOT_THINK_SECONDS, MODES
 from .engine import IllegalMove, make_engine
 from .players import Player
@@ -52,7 +52,7 @@ class Room:
         self.mode = mode
         self.players = players_by_seat
         self.engine = make_engine()
-        self.bot_brain = RandomBot()
+        self.bot_brain = GreedyBot()
         self.finished = False
         self._bot_task = None
 
