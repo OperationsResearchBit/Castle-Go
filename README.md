@@ -2,12 +2,18 @@
 Castle Go game:  
 https://operationsresearchbit.github.io/Castle-Go/
 
-agpl3 license
+AGPL-3.0 license
 
-to do
+## Contributing
+
+[![Fork Castle-Go](https://img.shields.io/badge/Fork-Castle--Go-2ea44f?logo=github)](https://github.com/OperationsResearchBit/Castle-Go/fork)
+
+Contributions are welcome. See the [ORB contribution guide](https://github.com/Operations-Research-Bit/.github/blob/main/profile/CONTRIBUTING.md), then open an issue or submit a pull request with a clear summary of your changes.
+
+## To do
 - add vs ai hard mode
 - create game viewer ui on the welcome page
--  add sound effects, voiceless, move and selection sounds
+- add sound effects, voiceless, move and selection sounds
 - make into app apk
 - add rules description to the game
 - add paid to the DEMO Premium mode
@@ -22,7 +28,6 @@ save 3 replays, download saved or the last replay
 
 # Castle Go  
 A real-time two-player strategy game: knights build ringforts and kingdoms on a 9x9 board.
-
 
 ## How to Play
 
@@ -98,7 +103,7 @@ Directory structure:
 project-folder/  
   ├── index.html  
   ├── database.js  
-  └── game-engine.py  
+  └── game-engine.py
 
 # Castle Go
 
@@ -124,7 +129,3 @@ Sign up with any name and a 4-letter lobby code to join or create a match.
 - Frontend: HTML + Tailwind CSS + PyScript
 - Backend: Supabase (PostgreSQL + Realtime)
 - Game Logic: Python
-  
-
-
-
