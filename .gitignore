@@ -3,3 +3,5 @@ mobile/node_modules/
 mobile/android/app/src/main/assets/public/
 __pycache__/
 *.pyc
+.claude-local/
+CLAUDE.local.md
