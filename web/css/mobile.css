@@ -1,0 +1,57 @@
+/* Castle Go - phone styles. Loaded by web/index.html after the Tailwind CDN script.
+   Selectors are slightly more specific than Tailwind utilities so they win. */
+
+/* Keep content clear of the notch / gesture bar (needs viewport-fit=cover). */
+body.p-6 {
+  padding-left: max(1.5rem, env(safe-area-inset-left));
+  padding-right: max(1.5rem, env(safe-area-inset-right));
+  padding-top: max(1.5rem, env(safe-area-inset-top));
+  padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+}
+
+/* No double-tap zoom or text selection on the board; no grey tap flash. */
+#grid_board {
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Bigger tap targets on touch screens (board cells are sized separately). */
+@media (pointer: coarse) {
+  button:not(#grid_board button) {
+    min-height: 44px;
+  }
+}
+
+/* Phones */
+@media (max-width: 640px) {
+  body.p-6 {
+    padding-left: max(0.5rem, env(safe-area-inset-left));
+    padding-right: max(0.5rem, env(safe-area-inset-right));
+  }
+
+  header h1.text-5xl {
+    font-size: 2.25rem;
+    line-height: 1.1;
+  }
+
+  /* Tighter cards so the board gets the width. */
+  #game_screen .p-5,
+  #game_screen .p-6 {
+    padding: 0.5rem;
+  }
+
+  /* Board: nine cells that exactly fill the screen width.
+     Subtracts body padding (2x8), card padding (2x8), board padding (2x8),
+     eight 2px gaps and borders. Capped at 44px, floor of 28px. */
+  #grid_board {
+    --cell: clamp(28px, calc((100vw - 16px - 16px - 16px - 16px - 4px) / 9), 44px);
+  }
+  #grid_board > button {
+    width: var(--cell);
+    height: var(--cell);
+    font-size: calc(var(--cell) * 0.5);
+    padding: 0;
+  }
+}
